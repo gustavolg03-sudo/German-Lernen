@@ -1,0 +1,28 @@
+================================================================================
+  DEUTSCH LERNEN - Aplicativo de Estudo de Alemão
+================================================================================
+
+Todos os conteúdos do app estão reunidos nesta pasta.
+
+COMO EXECUTAR:
+  1. Abra um terminal nesta pasta (DeutschLernen).
+  2. Inicie um servidor HTTP:
+       python -m http.server 8000
+  3. No navegador, acesse: http://localhost:8000
+
+Não abra index.html diretamente (file://) - o app precisa de servidor HTTP.
+
+ESTRUTURA DA PASTA:
+  index.html    - Página principal
+  style.css     - Estilos
+  app.js        - Lógica do aplicativo
+  modules/      - Módulos JavaScript (storage, exercícios, voz, etc.)
+  data/         - Lições em JSON (A1 a C1) + scripts para gerar conteúdo
+  audio/        - Pasta para arquivos de áudio (opcional)
+  stories/      - Pasta para histórias (opcional)
+  assets/       - Imagens e outros recursos (opcional)
+
+Mais detalhes: README.md
+Instruções rápidas: INSTRUCOES.md
+
+================================================================================

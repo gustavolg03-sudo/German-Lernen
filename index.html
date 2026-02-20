@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicativo de estudo de alemão - Aprendizado acelerado do básico ao avançado">
+    <title>Deutsch Lernen - Aprenda Alemão</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navegação Principal -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🇩🇪 Deutsch Lernen</h1>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+                <button class="nav-btn" data-page="lessons">Lições</button>
+                <button class="nav-btn" data-page="review">Revisão</button>
+                <button class="nav-btn" data-page="conversation">Conversação</button>
+                <button class="nav-btn" data-page="stories">Histórias</button>
+                <button class="nav-btn" data-page="survival">Sobrevivência</button>
+                <button class="nav-btn" data-page="stats">Estatísticas</button>
+                <button class="nav-btn" data-page="settings">Configurações</button>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" title="Alternar tema">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container Principal -->
+    <main class="main-container">
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+            <div class="dashboard-header">
+                <h2>Bem-vindo de volta!</h2>
+                <div class="streak-info">
+                    <span class="streak-count">🔥 <span id="streak-days">0</span> dias</span>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card progress-card">
+                    <h3>Progresso Geral</h3>
+                    <div class="progress-circle">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span id="overall-progress">0</span>%
+                        </div>
+                    </div>
+                    <div class="level-badges">
+                        <span class="level-badge" data-level="A1">A1</span>
+                        <span class="level-badge" data-level="A2">A2</span>
+                        <span class="level-badge" data-level="B1">B1</span>
+                        <span class="level-badge" data-level="B2">B2</span>
+                        <span class="level-badge" data-level="C1">C1</span>
+                    </div>
+                </div>
+
+                <div class="card stats-card">
+                    <h3>Estatísticas Rápidas</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Palavras aprendidas:</span>
+                        <span class="stat-value" id="words-learned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tempo estudado:</span>
+                        <span class="stat-value" id="time-studied">0h</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Taxa de acerto:</span>
+                        <span class="stat-value" id="accuracy-rate">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">XP Total:</span>
+                        <span class="stat-value" id="total-xp">0</span>
+                    </div>
+                </div>
+
+                <div class="card quick-actions">
+                    <h3>Ações Rápidas</h3>
+                    <button class="action-btn" id="start-review">📚 Revisar Agora</button>
+                    <button class="action-btn" id="start-lesson">📖 Nova Lição</button>
+                    <button class="action-btn" id="start-conversation">💬 Conversar</button>
+                    <button class="action-btn" id="start-survival">⚡ Modo Sobrevivência</button>
+                </div>
+
+                <div class="card today-goal">
+                    <h3>Meta de Hoje</h3>
+                    <div class="goal-progress">
+                        <div class="goal-bar">
+                            <div class="goal-fill" id="goal-fill"></div>
+                        </div>
+                        <span id="goal-text">0 / 100 XP</span>
+                    </div>
+                    <button class="action-btn" id="set-goal">Definir Meta</button>
+                </div>
+                <div class="card brasil-card">
+                    <h3>🇧🇷 Para aprendizes brasileiros</h3>
+                    <p>Dicas pedagógicas baseadas em <em>Ensinar alemão no Brasil: percursos e procedimentos</em> (UFPR).</p>
+                    <button class="action-btn" id="open-brasil-tips">Ver dicas PT-DE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lições -->
+        <section id="lessons" class="page">
+            <div class="page-header">
+                <h2>Lições</h2>
+                <select id="level-select" class="level-select">
+                    <option value="A1">A1 - Iniciante</option>
+                    <option value="A2">A2 - Básico</option>
+                    <option value="B1">B1 - Intermediário</option>
+                    <option value="B2">B2 - Intermediário Superior</option>
+                    <option value="C1">C1 - Avançado</option>
+                    <option value="Brasil">🇧🇷 PT-DE / Para brasileiros</option>
+                </select>
+            </div>
+            <div id="lessons-list" class="lessons-grid"></div>
+        </section>
+
+        <!-- Revisão -->
+        <section id="review" class="page">
+            <div class="page-header">
+                <h2>Revisão Espaçada</h2>
+                <div class="review-stats">
+                    <span>Itens para revisar: <strong id="review-count">0</strong></span>
+                </div>
+            </div>
+            <div id="review-container" class="review-container"></div>
+        </section>
+
+        <!-- Conversação -->
+        <section id="conversation" class="page">
+            <div class="page-header">
+                <h2>Conversação Real</h2>
+                <select id="conversation-scenario" class="scenario-select">
+                    <option value="friend">Amigo</option>
+                    <option value="colleague">Colega de Trabalho</option>
+                    <option value="service">Atendimento</option>
+                    <option value="date">Encontro</option>
+                    <option value="wg">WG (República / Procurar quarto)</option>
+                </select>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-container">
+                    <button class="voice-btn" id="voice-input-btn" title="Falar">🎤</button>
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Digite sua resposta em alemão...">
+                    <button class="send-btn" id="send-btn">Enviar</button>
+                    <button class="hint-btn" id="hint-btn" title="Dica">💡</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Histórias -->
+        <section id="stories" class="page">
+            <div class="page-header">
+                <h2>Mini Histórias Interativas</h2>
+                <select id="story-level-select" class="level-select">
+                    <option value="all">Todos os níveis</option>
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                </select>
+            </div>
+            <div id="stories-list" class="stories-grid"></div>
+        </section>
+
+        <!-- Sobrevivência -->
+        <section id="survival" class="page">
+            <div class="survival-container">
+                <div class="survival-header">
+                    <h2>Modo Sobrevivência</h2>
+                    <div class="survival-stats">
+                        <span>Vidas: <span id="survival-lives">❤️❤️❤️</span></span>
+                        <span>Pontos: <span id="survival-score">0</span></span>
+                        <span>Nível: <span id="survival-level">1</span></span>
+                    </div>
+                </div>
+                <div id="survival-game" class="survival-game">
+                    <div class="survival-word" id="survival-word"></div>
+                    <div class="survival-options" id="survival-options"></div>
+                    <div class="survival-timer">
+                        <div class="timer-bar" id="timer-bar"></div>
+                    </div>
+                </div>
+                <div class="survival-controls">
+                    <button class="action-btn" id="start-survival-btn">Iniciar Jogo</button>
+                    <button class="action-btn" id="pause-survival-btn" style="display:none;">Pausar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section id="stats" class="page">
+            <div class="page-header">
+                <h2>Estatísticas Detalhadas</h2>
+            </div>
+            <div class="stats-container">
+                <div class="card">
+                    <h3>Progresso por Nível</h3>
+                    <div id="level-progress-chart" class="progress-chart"></div>
+                </div>
+                <div class="card">
+                    <h3>Pontos Fracos</h3>
+                    <div id="weak-areas" class="weak-areas"></div>
+                </div>
+                <div class="card">
+                    <h3>Histórico de Estudo</h3>
+                    <div id="study-history" class="study-history"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configurações -->
+        <section id="settings" class="page">
+            <div class="page-header">
+                <h2>Configurações</h2>
+            </div>
+            <div class="settings-container">
+                <div class="card">
+                    <h3>Preferências</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="immersion-mode"> Modo Imersão Total (interface em alemão)
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="audio-enabled"> Habilitar áudio
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="notifications-enabled"> Notificações de estudo
+                        </label>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Dados</h3>
+                    <div class="setting-item">
+                        <button class="action-btn" id="export-data">Exportar Progresso</button>
+                    </div>
+                    <div class="setting-item">
+                        <input type="file" id="import-file" accept=".json" style="display:none;">
+                        <button class="action-btn" id="import-data">Importar Progresso</button>
+                    </div>
+                    <div class="setting-item">
+                        <button class="action-btn danger" id="reset-data">Resetar Dados</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Exercício -->
+    <div id="exercise-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="exercise-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal Dicas para brasileiros -->
+    <div id="brasil-tips-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="brasil-tips-content">
+                <h2>🇧🇷 Alemão para aprendizes brasileiros</h2>
+                <p><strong>Referência:</strong> Portinho-Nauiack, C.; Bohunovsky, R.; Wruck, V. (Orgs.). <em>Ensinar alemão no Brasil: percursos e procedimentos</em>. Curitiba: Ed. UFPR, 2020.</p>
+                <h3>Por que usar o português a seu favor</h3>
+                <ul>
+                    <li><strong>Zielgruppenorientierung:</strong> O ensino de alemão no Brasil considera você, falante de português, como público-alvo. Sua primeira língua é um <em>recurso</em>, não um obstáculo.</li>
+                    <li><strong>Cognatos:</strong> Muitas palavras em alemão são parecidas com o português (Information, Kultur, Musik, Problem). Identificá-los ajuda na leitura e no vocabulário.</li>
+                    <li><strong>Falsos cognatos:</strong> Cuidado com palavras que parecem iguais mas não são: <em>Gift</em> = veneno; <em>bekommen</em> = receber; <em>Chef</em> = chefe (não cozinheiro).</li>
+                </ul>
+                <h3>Gramática: comparação PT-DE</h3>
+                <ul>
+                    <li>Em alemão, o verbo conjugado em frases principais ocupa a <strong>segunda posição</strong> (Heute <u>gehe</u> ich einkaufen). Em orações com <em>weil</em>, <em>dass</em>, <em>wenn</em>, o verbo vai para o <strong>final</strong>.</li>
+                    <li>Usar a comparação entre português e alemão (linguística comparada) ajuda a entender diferenças e a evitar erros típicos.</li>
+                </ul>
+                <h3>Ensino orientado para a ação</h3>
+                <p>O Quadro Europeu (QECR) e as práticas de ensino de alemão valorizam o uso da língua em <strong>tarefas reais</strong>: cumprimentar, pedir informação, escrever mensagens. Use o modo Conversação e as lições situacionais para simular essas ações.</p>
+                <h3>Cultura</h3>
+                <p><strong>du vs. Sie:</strong> Em alemão há tratamento informal (<em>du</em>) e formal (<em>Sie</em>). Com amigos e em contextos informais usa-se <em>du</em>; em atendimento e com desconhecidos, <em>Sie</em>.</p>
+                <p><strong>Wohngemeinschaft (WG):</strong> Muito comum na Alemanha: jovens e estudantes compartilham apartamento. Use o cenário "WG" na Conversação para treinar frases como "Ich suche ein Zimmer in einer WG".</p>
+                <p><strong>Materiais autênticos:</strong> O livro sugere uso de curtas-metragens, internet e até gêneros como mensagens de WhatsApp no ensino. Aqui você pratica diálogos no estilo chat e situações do dia a dia.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de História -->
+    <div id="story-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close-modal">&times;</span>
+            <div id="story-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Verificar se está usando file:// e mostrar aviso
+        if (location.protocol === 'file:') {
+            document.body.innerHTML = `
+                <div style="padding: 50px; text-align: center; font-family: Arial, sans-serif;">
+                    <h1>⚠️ Servidor HTTP Necessário</h1>
+                    <p style="font-size: 18px; margin: 20px 0;">
+                        Este aplicativo precisa ser executado em um servidor HTTP devido ao uso de módulos ES6.
+                    </p>
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px; max-width: 600px; margin: 20px auto; text-align: left;">
+                        <h3>Como executar:</h3>
+                        <ol style="line-height: 2;">
+                            <li><strong>Python:</strong><br>
+                                <code style="background: #fff; padding: 5px; border-radius: 3px;">python -m http.server 8000</code>
+                            </li>
+                            <li><strong>Node.js:</strong><br>
+                                <code style="background: #fff; padding: 5px; border-radius: 3px;">npx http-server</code>
+                            </li>
+                            <li><strong>PHP:</strong><br>
+                                <code style="background: #fff; padding: 5px; border-radius: 3px;">php -S localhost:8000</code>
+                            </li>
+                        </ol>
+                        <p style="margin-top: 20px;">
+                            Depois acesse: <strong>http://localhost:8000</strong>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
